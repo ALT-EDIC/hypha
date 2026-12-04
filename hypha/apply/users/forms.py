@@ -1,7 +1,10 @@
 from django import forms
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    PasswordResetForm as DjangoPasswordResetForm,
+)
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from rolepermissions import roles
@@ -11,6 +14,19 @@ from .models import AuthSettings
 from .utils import strip_html_and_nerf_urls
 
 User = get_user_model()
+
+
+class LocalPasswordResetForm(DjangoPasswordResetForm):
+    # Allow active accounts without a local password to set one by email.
+
+    def get_users(self, email):
+        email_field_name = User.get_email_field_name()
+        return User._default_manager.filter(
+            **{
+                f"{email_field_name}__iexact": email,
+                "is_active": True,
+            }
+        )
 
 
 class CustomAuthenticationForm(AuthenticationForm):

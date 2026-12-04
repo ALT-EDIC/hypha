@@ -70,6 +70,7 @@ from .forms import (
     BecomeUserForm,
     CustomAuthenticationForm,
     Disable2FAConfirmationForm,
+    LocalPasswordResetForm,
     PasswordlessAuthForm,
     ProfileForm,
 )
@@ -539,6 +540,7 @@ def create_password(request):
     name="dispatch",
 )
 class PasswordResetView(DjPasswordResetView):
+    form_class = LocalPasswordResetForm
     redirect_field_name = "next"
     email_template_name = "users/password_reset/email.txt"
     template_name = "users/password_reset/form.html"
