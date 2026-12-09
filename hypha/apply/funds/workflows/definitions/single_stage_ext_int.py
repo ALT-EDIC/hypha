@@ -17,12 +17,14 @@ SingleStageExtIntDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {UserPermissions.APPLICANT},
                     "method": "create_revision",
                     "custom": {"trigger_on_submit": True},
                 },
             },
             "display": _("Draft"),
+            "public_info": _("Draft"),
             "stage": RequestExtInt,
             "permissions": applicant_edit_permissions,
         }
@@ -37,6 +39,7 @@ SingleStageExtIntDefinition = [
             },
             "display": _("Need screening"),
             "public": _("Application Received"),
+            "public_info": _("Application Received"),
             "stage": RequestExtInt,
             "permissions": default_permissions,
         },
@@ -44,6 +47,7 @@ SingleStageExtIntDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -55,6 +59,7 @@ SingleStageExtIntDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestExtInt,
             "permissions": applicant_edit_permissions,
         },
@@ -68,6 +73,7 @@ SingleStageExtIntDefinition = [
                 INITIAL_STATE: _("Need screening (revert)"),
             },
             "display": _("Ready for Review"),
+            "public_info": _("Ready for Review"),
             "stage": RequestExtInt,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -80,6 +86,7 @@ SingleStageExtIntDefinition = [
             },
             "display": _("External Review"),
             "public": _("Application Review"),
+            "public_info": _("Application Review"),
             "stage": RequestExtInt,
             "permissions": reviewer_review_permissions,
         },
@@ -96,6 +103,7 @@ SingleStageExtIntDefinition = [
                 "ext_int_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": RequestExtInt,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -103,6 +111,7 @@ SingleStageExtIntDefinition = [
             "transitions": {
                 "ext_int_post_external_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -114,6 +123,7 @@ SingleStageExtIntDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestExtInt,
             "permissions": applicant_edit_permissions,
         },
@@ -127,6 +137,7 @@ SingleStageExtIntDefinition = [
                 ),
             },
             "display": _("Internal Review"),
+            "public_info": _("Internal Review"),
             "stage": RequestExtInt,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -142,6 +153,7 @@ SingleStageExtIntDefinition = [
                 "ext_int_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": RequestExtInt,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -149,6 +161,7 @@ SingleStageExtIntDefinition = [
             "transitions": {
                 "ext_int_post_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -160,6 +173,7 @@ SingleStageExtIntDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestExtInt,
             "permissions": applicant_edit_permissions,
         },
@@ -173,6 +187,7 @@ SingleStageExtIntDefinition = [
                 "ext_int_rejected": _("Dismiss"),
             },
             "display": _("Ready for Determination"),
+            "public_info": _("Ready for Determination"),
             "permissions": hidden_from_applicant_permissions,
             "stage": RequestExtInt,
         },
@@ -180,7 +195,9 @@ SingleStageExtIntDefinition = [
     {
         "ext_int_accepted": {
             "display": _("Accepted"),
+            "public_info": _("Accepted"),
             "future": _("Application Outcome"),
+            "future_info": _("Application Outcome"),
             "stage": RequestExtInt,
             "permissions": staff_edit_permissions,
         },
@@ -191,12 +208,14 @@ SingleStageExtIntDefinition = [
                 "ext_int_determination": _("Ready for Determination (revert)"),
             },
             "display": _("Waitlisted"),
+            "public_info": _("Waitlisted"),
             "stage": RequestExtInt,
             "permissions": staff_edit_permissions,
         },
         "ext_int_rejected": {
             "display": _("Dismissed"),
             "public": _("Not Accepted"),
+            "public_info": _("Not Accepted"),
             "stage": RequestExtInt,
             "permissions": no_permissions,
         },

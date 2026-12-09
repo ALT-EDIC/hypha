@@ -17,12 +17,14 @@ SingleStageDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {UserPermissions.APPLICANT},
                     "method": "create_revision",
                     "custom": {"trigger_on_submit": True},
                 },
             },
             "display": _("Draft"),
+            "public_info": _("Draft"),
             "stage": Request,
             "permissions": applicant_edit_permissions,
         }
@@ -39,6 +41,7 @@ SingleStageDefinition = [
             },
             "display": _("Need screening"),
             "public": _("Application Received"),
+            "public_info": _("Application Received"),
             "stage": Request,
             "permissions": default_permissions,
         },
@@ -46,6 +49,7 @@ SingleStageDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -61,6 +65,7 @@ SingleStageDefinition = [
                 "rejected": _("Dismiss"),
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": Request,
             "permissions": applicant_edit_permissions,
         },
@@ -73,6 +78,9 @@ SingleStageDefinition = [
             },
             "display": _("Internal Review"),
             "public": _("{ORG_SHORT_NAME} Review").format(
+                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
+            ),
+            "public_info": _("{ORG_SHORT_NAME} Review").format(
                 ORG_SHORT_NAME=settings.ORG_SHORT_NAME
             ),
             "stage": Request,
@@ -90,6 +98,7 @@ SingleStageDefinition = [
                 "rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": Request,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -97,6 +106,7 @@ SingleStageDefinition = [
             "transitions": {
                 "post_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -112,6 +122,7 @@ SingleStageDefinition = [
                 "rejected": _("Dismiss"),
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": Request,
             "permissions": applicant_edit_permissions,
         },
@@ -125,6 +136,7 @@ SingleStageDefinition = [
                 "rejected": _("Dismiss"),
             },
             "display": _("Ready for Determination"),
+            "public_info": _("Ready for Determination"),
             "permissions": hidden_from_applicant_permissions,
             "stage": Request,
         },
@@ -132,7 +144,9 @@ SingleStageDefinition = [
     {
         "accepted": {
             "display": _("Accepted"),
+            "public_info": _("Accepted"),
             "future": _("Application Outcome"),
+            "future_info": _("Application Outcome"),
             "stage": Request,
             "permissions": staff_edit_permissions,
         },
@@ -142,11 +156,13 @@ SingleStageDefinition = [
                 "post_review_discussion": _("Ready for Discussion (revert)"),
             },
             "display": _("Accepted but additional info required"),
+            "public_info": _("Accepted but additional info required"),
             "stage": Request,
             "permissions": applicant_edit_permissions,
         },
         "rejected": {
             "display": _("Dismissed"),
+            "public_info": _("Dismissed"),
             "stage": Request,
             "permissions": no_permissions,
         },

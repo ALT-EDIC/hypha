@@ -18,12 +18,14 @@ SingleStageSameDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {UserPermissions.APPLICANT},
                     "method": "create_revision",
                     "custom": {"trigger_on_submit": True},
                 },
             },
             "display": _("Draft"),
+            "public_info": _("Draft"),
             "stage": RequestSame,
             "permissions": applicant_edit_permissions,
         }
@@ -38,6 +40,7 @@ SingleStageSameDefinition = [
             },
             "display": _("Need screening"),
             "public": _("Application Received"),
+            "public_info": _("Application Received"),
             "stage": RequestSame,
             "permissions": default_permissions,
         },
@@ -45,6 +48,7 @@ SingleStageSameDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -56,6 +60,7 @@ SingleStageSameDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestSame,
             "permissions": applicant_edit_permissions,
         },
@@ -68,6 +73,9 @@ SingleStageSameDefinition = [
             },
             "display": _("Review"),
             "public": _("{ORG_SHORT_NAME} Review").format(
+                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
+            ),
+            "public_info": _("{ORG_SHORT_NAME} Review").format(
                 ORG_SHORT_NAME=settings.ORG_SHORT_NAME
             ),
             "stage": RequestSame,
@@ -83,6 +91,7 @@ SingleStageSameDefinition = [
                 "same_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": RequestSame,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -90,6 +99,7 @@ SingleStageSameDefinition = [
             "transitions": {
                 "same_post_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -101,6 +111,7 @@ SingleStageSameDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestSame,
             "permissions": applicant_edit_permissions,
         },
@@ -114,6 +125,7 @@ SingleStageSameDefinition = [
                 "same_rejected": _("Dismiss"),
             },
             "display": _("Ready for Determination"),
+            "public_info": _("Ready for Determination"),
             "permissions": hidden_from_applicant_permissions,
             "stage": RequestSame,
         },
@@ -121,7 +133,9 @@ SingleStageSameDefinition = [
     {
         "same_accepted": {
             "display": _("Accepted"),
+            "public_info": _("Accepted"),
             "future": _("Application Outcome"),
+            "future_info": _("Application Outcome"),
             "stage": RequestSame,
             "permissions": staff_edit_permissions,
         },
@@ -131,11 +145,13 @@ SingleStageSameDefinition = [
                 "same_post_review_discussion": _("Ready for Discussion (revert)"),
             },
             "display": _("Accepted but additional info required"),
+            "public_info": _("Accepted but additional info required"),
             "stage": RequestSame,
             "permissions": applicant_edit_permissions,
         },
         "same_rejected": {
             "display": _("Dismissed"),
+            "public_info": _("Dismissed"),
             "stage": RequestSame,
             "permissions": no_permissions,
         },

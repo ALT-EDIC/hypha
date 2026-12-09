@@ -18,12 +18,14 @@ DoubleStageDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {UserPermissions.APPLICANT},
                     "method": "create_revision",
                     "custom": {"trigger_on_submit": True},
                 },
             },
             "display": _("Draft"),
+            "public_info": _("Draft"),
             "stage": Concept,
             "permissions": applicant_edit_permissions,
         }
@@ -39,6 +41,7 @@ DoubleStageDefinition = [
             },
             "display": _("Need screening"),
             "public": _("Concept Note Received"),
+            "public_info": _("Concept Note Received"),
             "stage": Concept,
             "permissions": default_permissions,
         },
@@ -46,6 +49,7 @@ DoubleStageDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -60,6 +64,7 @@ DoubleStageDefinition = [
                 "concept_determination": _("Ready for Preliminary Determination"),
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": Concept,
             "permissions": applicant_edit_permissions,
         },
@@ -73,6 +78,9 @@ DoubleStageDefinition = [
             },
             "display": _("Internal Review"),
             "public": _("{ORG_SHORT_NAME} Review").format(
+                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
+            ),
+            "public_info": _("{ORG_SHORT_NAME} Review").format(
                 ORG_SHORT_NAME=settings.ORG_SHORT_NAME
             ),
             "stage": Concept,
@@ -89,6 +97,7 @@ DoubleStageDefinition = [
                 "concept_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": Concept,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -96,6 +105,7 @@ DoubleStageDefinition = [
             "transitions": {
                 "concept_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -108,6 +118,7 @@ DoubleStageDefinition = [
                 "invited_to_proposal": _("Invite to Proposal"),
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": Concept,
             "permissions": applicant_edit_permissions,
         },
@@ -120,6 +131,7 @@ DoubleStageDefinition = [
                 "concept_rejected": _("Dismiss"),
             },
             "display": _("Ready for Preliminary Determination"),
+            "public_info": _("Ready for Preliminary Determination"),
             "permissions": hidden_from_applicant_permissions,
             "stage": Concept,
         },
@@ -127,10 +139,13 @@ DoubleStageDefinition = [
     {
         "invited_to_proposal": {
             "display": _("Concept Accepted"),
+            "public_info": _("Concept Accepted"),
             "future": _("Preliminary Determination"),
+            "future_info": _("Preliminary Determination"),
             "transitions": {
                 "draft_proposal": {
                     "display": _("Progress"),
+                    "public_info": _("Progress"),
                     "method": "progress_application",
                     "permissions": {
                         UserPermissions.STAFF,
@@ -145,6 +160,7 @@ DoubleStageDefinition = [
         },
         "concept_rejected": {
             "display": _("Dismissed"),
+            "public_info": _("Dismissed"),
             "stage": Concept,
             "permissions": no_permissions,
         },
@@ -154,6 +170,7 @@ DoubleStageDefinition = [
             "transitions": {
                 "proposal_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {UserPermissions.APPLICANT},
                     "method": "create_revision",
                     "custom": {"trigger_on_submit": True},
@@ -163,6 +180,7 @@ DoubleStageDefinition = [
                 "proposal_rejected": _("Dismiss"),
             },
             "display": _("Invited for Proposal"),
+            "public_info": _("Invited for Proposal"),
             "stage": Proposal,
             "permissions": applicant_edit_permissions,
         },
@@ -177,6 +195,7 @@ DoubleStageDefinition = [
                 "proposal_rejected": _("Dismiss"),
             },
             "display": _("Proposal Received"),
+            "public_info": _("Proposal Received"),
             "stage": Proposal,
             "permissions": default_permissions,
         },
@@ -184,6 +203,7 @@ DoubleStageDefinition = [
             "transitions": {
                 "proposal_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -198,6 +218,7 @@ DoubleStageDefinition = [
                 "proposal_rejected": _("Dismiss"),
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": Proposal,
             "permissions": applicant_edit_permissions,
         },
@@ -210,6 +231,9 @@ DoubleStageDefinition = [
             },
             "display": _("Internal Review"),
             "public": _("{ORG_SHORT_NAME} Review").format(
+                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
+            ),
+            "public_info": _("{ORG_SHORT_NAME} Review").format(
                 ORG_SHORT_NAME=settings.ORG_SHORT_NAME
             ),
             "stage": Proposal,
@@ -226,6 +250,7 @@ DoubleStageDefinition = [
                 "proposal_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": Proposal,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -233,6 +258,7 @@ DoubleStageDefinition = [
             "transitions": {
                 "post_proposal_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -245,6 +271,7 @@ DoubleStageDefinition = [
                 "external_review": _("Open External Review"),
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": Proposal,
             "permissions": applicant_edit_permissions,
         },
@@ -256,6 +283,7 @@ DoubleStageDefinition = [
                 "post_proposal_review_discussion": _("Ready for Discussion (revert)"),
             },
             "display": _("External Review"),
+            "public_info": _("External Review"),
             "stage": Proposal,
             "permissions": reviewer_review_permissions,
         },
@@ -271,6 +299,7 @@ DoubleStageDefinition = [
                 "proposal_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": Proposal,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -278,6 +307,7 @@ DoubleStageDefinition = [
             "transitions": {
                 "post_external_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -289,6 +319,7 @@ DoubleStageDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": Proposal,
             "permissions": applicant_edit_permissions,
         },
@@ -302,6 +333,7 @@ DoubleStageDefinition = [
                 "proposal_rejected": _("Dismiss"),
             },
             "display": _("Ready for Final Determination"),
+            "public_info": _("Ready for Final Determination"),
             "permissions": hidden_from_applicant_permissions,
             "stage": Proposal,
         },
@@ -309,7 +341,9 @@ DoubleStageDefinition = [
     {
         "proposal_accepted": {
             "display": _("Accepted"),
+            "public_info": _("Accepted"),
             "future": _("Final Determination"),
+            "future_info": _("Final Determination"),
             "stage": Proposal,
             "permissions": staff_edit_permissions,
         },
@@ -319,11 +353,13 @@ DoubleStageDefinition = [
                 "post_external_review_discussion": _("Ready for Discussion (revert)"),
             },
             "display": _("Accepted but additional info required"),
+            "public_info": _("Accepted but additional info required"),
             "stage": Proposal,
             "permissions": applicant_edit_permissions,
         },
         "proposal_rejected": {
             "display": _("Dismissed"),
+            "public_info": _("Dismissed"),
             "stage": Proposal,
             "permissions": no_permissions,
         },

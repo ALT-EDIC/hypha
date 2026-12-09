@@ -21,7 +21,9 @@ class Phase:
         permissions,
         step,
         public=None,
+        public_info=None,
         future=None,
+        future_info=None,
         transitions=None,
     ):
         if transitions is None:
@@ -32,6 +34,7 @@ class Phase:
             raise ValueError("Cant provide both a future and a public name")
 
         self.public_name = str(public) if public else self.display_name
+        self.public_info = str(public_info) if public_info else self.public_name
         self.future_name_staff = str(future) if future else self.display_name
         # Derive the slug, the colour and the source name from the untranslated
         # string: PHASE_BG_COLORS is keyed by the English msgids, the slug is
@@ -43,6 +46,7 @@ class Phase:
         self.display_slug = slugify(source_display)
         self.bg_color = PHASE_BG_COLORS.get(source_display, "bg-gray-200")
         self.future_name_public = str(future) if future else self.public_name
+        self.future_info = str(future_info) if future_info else self.future_name_public
         self.stage = stage
         self.permissions = Permissions(permissions)
         self.step = step

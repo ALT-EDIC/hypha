@@ -53,3 +53,14 @@ def status_display(current_phase, phase, public):
         return phase.public_name
     else:
         return phase.display_name
+
+
+@register.simple_tag()
+def status_info(current_phase, phase):
+    if phase.step == current_phase.step:
+        return current_phase.public_info
+
+    if phase.step > current_phase.step:
+        return phase.future_info
+
+    return phase.public_info

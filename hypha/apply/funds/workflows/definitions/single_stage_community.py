@@ -19,12 +19,14 @@ SingleStageCommunityDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {UserPermissions.APPLICANT},
                     "method": "create_revision",
                     "custom": {"trigger_on_submit": True},
                 },
             },
             "display": _("Draft"),
+            "public_info": _("Draft"),
             "stage": RequestCom,
             "permissions": applicant_edit_permissions,
         }
@@ -41,6 +43,7 @@ SingleStageCommunityDefinition = [
             },
             "display": _("Need screening"),
             "public": _("Application Received"),
+            "public_info": _("Application Received"),
             "stage": RequestCom,
             "permissions": default_permissions,
         },
@@ -48,6 +51,7 @@ SingleStageCommunityDefinition = [
             "transitions": {
                 INITIAL_STATE: {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -59,6 +63,7 @@ SingleStageCommunityDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestCom,
             "permissions": applicant_edit_permissions,
         },
@@ -68,6 +73,7 @@ SingleStageCommunityDefinition = [
                 "com_rejected": _("Dismiss"),
             },
             "display": "Open Call (public)",
+            "public_info": "Open Call (public)",
             "stage": RequestCom,
             "permissions": staff_edit_permissions,
         },
@@ -84,6 +90,9 @@ SingleStageCommunityDefinition = [
             "public": _("{ORG_SHORT_NAME} Review").format(
                 ORG_SHORT_NAME=settings.ORG_SHORT_NAME
             ),
+            "public_info": _("{ORG_SHORT_NAME} Review").format(
+                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
+            ),
             "stage": RequestCom,
             "permissions": default_permissions,
         },
@@ -95,6 +104,9 @@ SingleStageCommunityDefinition = [
             },
             "display": _("Community Review"),
             "public": _("{ORG_SHORT_NAME} Review").format(
+                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
+            ),
+            "public_info": _("{ORG_SHORT_NAME} Review").format(
                 ORG_SHORT_NAME=settings.ORG_SHORT_NAME
             ),
             "stage": RequestCom,
@@ -111,6 +123,7 @@ SingleStageCommunityDefinition = [
                 "com_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": RequestCom,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -118,6 +131,7 @@ SingleStageCommunityDefinition = [
             "transitions": {
                 "com_post_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -129,6 +143,7 @@ SingleStageCommunityDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestCom,
             "permissions": applicant_edit_permissions,
         },
@@ -140,6 +155,7 @@ SingleStageCommunityDefinition = [
                 "com_post_review_discussion": _("Ready for Discussion (revert)"),
             },
             "display": _("External Review"),
+            "public_info": _("External Review"),
             "stage": RequestCom,
             "permissions": reviewer_review_permissions,
         },
@@ -155,6 +171,7 @@ SingleStageCommunityDefinition = [
                 "com_rejected": _("Dismiss"),
             },
             "display": _("Ready for Discussion"),
+            "public_info": _("Ready for Discussion"),
             "stage": RequestCom,
             "permissions": hidden_from_applicant_permissions,
         },
@@ -162,6 +179,7 @@ SingleStageCommunityDefinition = [
             "transitions": {
                 "com_post_external_review_discussion": {
                     "display": _("Submit"),
+                    "public_info": _("Submit"),
                     "permissions": {
                         UserPermissions.APPLICANT,
                         UserPermissions.STAFF,
@@ -173,6 +191,7 @@ SingleStageCommunityDefinition = [
                 },
             },
             "display": _("More information required"),
+            "public_info": _("More information required"),
             "stage": RequestCom,
             "permissions": applicant_edit_permissions,
         },
@@ -188,6 +207,7 @@ SingleStageCommunityDefinition = [
                 "com_rejected": _("Dismiss"),
             },
             "display": _("Ready for Determination"),
+            "public_info": _("Ready for Determination"),
             "permissions": hidden_from_applicant_permissions,
             "stage": RequestCom,
         },
@@ -195,7 +215,9 @@ SingleStageCommunityDefinition = [
     {
         "com_accepted": {
             "display": _("Accepted"),
+            "public_info": _("Accepted"),
             "future": _("Application Outcome"),
+            "future_info": _("Application Outcome"),
             "stage": RequestCom,
             "permissions": staff_edit_permissions,
         },
@@ -207,11 +229,13 @@ SingleStageCommunityDefinition = [
                 ),
             },
             "display": _("Accepted but additional info required"),
+            "public_info": _("Accepted but additional info required"),
             "stage": RequestCom,
             "permissions": applicant_edit_permissions,
         },
         "com_rejected": {
             "display": _("Dismissed"),
+            "public_info": _("Dismissed"),
             "stage": RequestCom,
             "permissions": no_permissions,
         },
