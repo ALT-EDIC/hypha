@@ -77,12 +77,8 @@ DoubleStageDefinition = [
                 "invited_to_proposal": _("Invite to Proposal"),
             },
             "display": _("Internal Review"),
-            "public": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
-            "public_info": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
+            "public": _("Admissibility check"),
+            "public_info": _("Admissibility check"),
             "stage": Concept,
             "permissions": default_permissions,
         },
@@ -230,12 +226,8 @@ DoubleStageDefinition = [
                 "proposal_discussion": _("Proposal Received (revert)"),
             },
             "display": _("Internal Review"),
-            "public": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
-            "public_info": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
+            "public": _("Admissibility check"),
+            "public_info": _("Admissibility check"),
             "stage": Proposal,
             "permissions": default_permissions,
         },

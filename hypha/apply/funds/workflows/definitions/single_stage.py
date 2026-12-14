@@ -77,12 +77,8 @@ SingleStageDefinition = [
                 INITIAL_STATE: _("Need screening (revert)"),
             },
             "display": _("Internal Review"),
-            "public": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
-            "public_info": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
+            "public": _("Admissibility check"),
+            "public_info": _("Admissibility check"),
             "stage": Request,
             "permissions": default_permissions,
         },

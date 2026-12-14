@@ -75,17 +75,17 @@ class NestedMultiWidget(KeepOwnAttrsWidget, forms.MultiWidget):
 class LocalityWidget(NestedMultiWidget):
     components = {
         "locality_name": KeepAttrsTextInput,
-        "administrative_area": KeepAttrsTextInput,
         "postal_code": KeepAttrsTextInput,
+        "administrative_area": KeepAttrsTextInput,
     }
 
 
 class AddressWidget(NestedMultiWidget):
     components = {
-        "country": CountrySelectWithChoices,
         "thoroughfare": KeepAttrsTextInput,
         "premise": KeepAttrsTextInput,
         "locality": LocalityWidget,
+        "country": CountrySelectWithChoices,
     }
 
     class Media:

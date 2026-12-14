@@ -132,6 +132,10 @@ class TitleBlock(ApplicationMustIncludeFieldBlock):
 class ValueBlock(ApplicationSingleIncludeFieldBlock):
     name = "value"
     description = _("The value of the project")
+    min_value = blocks.FloatBlock(
+        required=False, default=0, label=_("Minimum amount")
+    )
+    max_value = blocks.FloatBlock(required=False, label=_("Maximum amount"))
     # TextInput + inputmode="decimal" lets us handle locale-specific separators
     # server-side. <input type="number"> formats/validates using the *browser*
     # locale which differs from Django's active locale and behaves inconsistently
@@ -145,7 +149,11 @@ class ValueBlock(ApplicationSingleIncludeFieldBlock):
 
     def get_field_kwargs(self, struct_value):
         kwargs = super().get_field_kwargs(struct_value)
-        kwargs["min_value"] = 0
+        # Older saved blocks do not contain these settings, so keep the previous
+        # non-negative default while allowing each new block to set its own range.
+        min_value = struct_value.get("min_value")
+        kwargs["min_value"] = 0 if min_value is None else min_value
+        kwargs["max_value"] = struct_value.get("max_value")
         return kwargs
 
     def prepare_data(self, value, data, serialize):

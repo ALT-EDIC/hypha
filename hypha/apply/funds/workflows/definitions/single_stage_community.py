@@ -87,12 +87,8 @@ SingleStageCommunityDefinition = [
                 "com_rejected": _("Dismiss"),
             },
             "display": _("Internal Review"),
-            "public": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
-            "public_info": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
+            "public": _("Admissibility check"),
+            "public_info": _("Admissibility check"),
             "stage": RequestCom,
             "permissions": default_permissions,
         },
@@ -103,12 +99,8 @@ SingleStageCommunityDefinition = [
                 "com_rejected": _("Dismiss"),
             },
             "display": _("Community Review"),
-            "public": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
-            "public_info": _("{ORG_SHORT_NAME} Review").format(
-                ORG_SHORT_NAME=settings.ORG_SHORT_NAME
-            ),
+            "public": _("Admissibility check"),
+            "public_info": _("Admissibility check"),
             "stage": RequestCom,
             "permissions": community_review_permissions,
         },

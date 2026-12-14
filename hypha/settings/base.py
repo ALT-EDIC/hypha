@@ -741,6 +741,10 @@ if not SEND_MESSAGES:
     MESSAGE_LEVEL = message_constants.DEBUG
 
 # Django countries package provides ISO 3166-1 countries which does not contain Kosovo.
+COUNTRIES_ONLY = ["AL", "AT", "BE", "BA", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR",
+                  "DE", "GR", "HU", "IS", "IE", "IT", "KV", "LV", "LI", "LT", "LU", "MT",
+                  "MD", "ME", "NL", "MK", "NO", "PL", "PT", "RO", "RS", "SK", "SI", "ES",
+                  "SE", "CH", "TR", "UA"]
 COUNTRIES_OVERRIDE = {
     "KV": "Kosovo",
 }

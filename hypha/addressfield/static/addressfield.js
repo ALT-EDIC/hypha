@@ -334,15 +334,34 @@
 
   /** Re-order field containers within container to match the given selector order. */
   addressfield.orderFields = function (container, order) {
-    const fieldContainers = order
+    const preferredOrder = {
+      localityname: 0,
+      postalcode: 1,
+      administrativearea: 2,
+    };
+    const orderedSelectors = [...order].sort((a, b) => {
+      const getPriority = (selector) => {
+        const el = container.querySelector(selector);
+        const fieldName = el?.dataset.jsAddressfieldName;
+        return preferredOrder[fieldName] ?? 100;
+      };
+      return getPriority(a) - getPriority(b);
+    });
+    const fieldContainers = orderedSelectors
       .map((selector) => {
         const el = container.querySelector(selector);
         return el ? addressfield.container(el) : null;
       })
       .filter(Boolean);
+    const otherFieldContainers = Array.from(container.children).filter(
+      (child) =>
+        child.classList.contains("fieldset") && !fieldContainers.includes(child)
+    );
 
-    for (const c of fieldContainers) c.remove();
-    for (const c of fieldContainers) container.appendChild(c);
+    for (const c of [...fieldContainers, ...otherFieldContainers]) c.remove();
+    for (const c of [...fieldContainers, ...otherFieldContainers]) {
+      container.appendChild(c);
+    }
   };
 
   // --- Initialisation ---
