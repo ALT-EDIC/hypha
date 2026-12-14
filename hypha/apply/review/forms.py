@@ -89,14 +89,12 @@ class ReviewModelForm(StreamBaseForm, forms.ModelForm, metaclass=MixedMetaClass)
             int(recommendation) if recommendation not in (None, "") else None
         )
         self.instance.is_draft = self.draft_button_name in self.data
-        # Old review forms do not have the required visibility field.
-        # This will set visibility to PRIVATE by default.
-        try:
-            self.instance.visibility = self.cleaned_data[
-                self.instance.visibility_field.id
-            ]
-        except AttributeError:
-            self.instance.visibility = PRIVATE
+        visibility_field = self.instance.visibility_field
+        visibility = (
+            self.cleaned_data.get(visibility_field.id) if visibility_field else None
+        )
+        # Forms without a visibility block, or with no selected value, stay private.
+        self.instance.visibility = visibility or PRIVATE
 
         self.instance.form_data = self.cleaned_data["form_data"]
 

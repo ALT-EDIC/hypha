@@ -156,7 +156,7 @@ class RecommendationCommentsBlock(ReviewMustIncludeFieldBlock):
         return kwargs
 
 
-class VisibilityBlock(ReviewMustIncludeFieldBlock):
+class VisibilityBlock(SingleIncludeBlock):
     name = "visibility"
     description = _("Visibility")
     field_class = forms.ChoiceField
@@ -190,4 +190,4 @@ class ReviewCustomFormFieldsBlock(CustomFormFieldsBlock):
     dropdown = DropdownFieldBlock(group=_("Fields"))
 
     required_blocks = ReviewMustIncludeFieldBlock.__subclasses__()
-    single_blocks = [RecommendationBlock]
+    single_blocks = [RecommendationBlock, VisibilityBlock]
