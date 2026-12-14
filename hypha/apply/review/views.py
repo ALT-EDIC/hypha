@@ -497,7 +497,7 @@ class ReviewListView(ListView):
             review_data["opinions"]["answers"].append(opinions_html)
             review_data["score"]["answers"].append(review.score_display)
             review_data["recommendation"]["answers"].append(
-                review.get_recommendation_display()
+                review.get_recommendation_display() or "-"
             )
             review_data["comments"]["answers"].append(
                 review.get_comments_display(include_question=False)

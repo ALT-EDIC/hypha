@@ -157,11 +157,14 @@ class ReviewQuerySet(models.QuerySet):
         if any(opinion == DISAGREE for opinion in opinions):
             return MAYBE
 
-        recommendations = self.values_list("recommendation", flat=True)
-        try:
-            recommendation = sum(recommendations) / len(recommendations)
-        except ZeroDivisionError:
+        recommendations = list(
+            self.exclude(recommendation__isnull=True).values_list(
+                "recommendation", flat=True
+            )
+        )
+        if not recommendations:
             return -1
+        recommendation = sum(recommendations) / len(recommendations)
 
         if recommendation == YES or recommendation == NO:
             # If everyone in agreement return Yes/No
@@ -192,7 +195,11 @@ class Review(ReviewFormFieldsMixin, BaseStreamForm, AccessFormData, models.Model
     form_data = models.JSONField(default=dict, encoder=DjangoJSONEncoder)
 
     recommendation = models.IntegerField(
-        verbose_name=_("recommendation"), choices=RECOMMENDATION_CHOICES, default=0
+        verbose_name=_("recommendation"),
+        choices=RECOMMENDATION_CHOICES,
+        default=None,
+        null=True,
+        blank=True,
     )
     # Average of the individual scores given in the review.
     score = models.DecimalField(max_digits=10, decimal_places=1, default=0)

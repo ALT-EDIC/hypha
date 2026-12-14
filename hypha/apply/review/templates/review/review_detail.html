@@ -38,7 +38,7 @@
                             <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
                                 <div>
                                     <dt class="mb-2 font-bold">{% trans "Recommendation" %}</dt>
-                                    <dd><p class="badge badge-outline">{{ review.get_recommendation_display }}</p></dd>
+                                    <dd><p class="badge badge-outline">{{ review.get_recommendation_display|default:"-" }}</p></dd>
                                 </div>
                                 <div>
                                     <dt class="mb-2 font-bold">{% trans "Score" %}</dt>

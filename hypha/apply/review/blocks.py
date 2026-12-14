@@ -24,7 +24,11 @@ from hypha.apply.stream_forms.blocks import (
     OptionalFormFieldBlock,
     TextFieldBlock,
 )
-from hypha.apply.utils.blocks import CustomFormFieldsBlock, MustIncludeFieldBlock
+from hypha.apply.utils.blocks import (
+    CustomFormFieldsBlock,
+    MustIncludeFieldBlock,
+    SingleIncludeBlock,
+)
 from hypha.apply.utils.options import RICH_TEXT_WIDGET_SHORT
 
 
@@ -111,7 +115,7 @@ class ReviewMustIncludeFieldBlock(MustIncludeFieldBlock):
     pass
 
 
-class RecommendationBlock(ReviewMustIncludeFieldBlock):
+class RecommendationBlock(SingleIncludeBlock):
     name = "recommendation"
     description = _("Overall recommendation")
     field_class = forms.ChoiceField
@@ -125,7 +129,12 @@ class RecommendationBlock(ReviewMustIncludeFieldBlock):
         return kwargs
 
     def render(self, value, context=None):
-        data = int(context["data"])
+        data = context.get("data")
+        if data in (None, ""):
+            context["data"] = "-"
+            return super().render(value, context)
+
+        data = int(data)
         choices = dict(RECOMMENDATION_CHOICES)
         context["data"] = choices[data]
 
@@ -181,3 +190,4 @@ class ReviewCustomFormFieldsBlock(CustomFormFieldsBlock):
     dropdown = DropdownFieldBlock(group=_("Fields"))
 
     required_blocks = ReviewMustIncludeFieldBlock.__subclasses__()
+    single_blocks = [RecommendationBlock]

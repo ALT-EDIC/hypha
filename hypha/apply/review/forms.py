@@ -79,8 +79,14 @@ class ReviewModelForm(StreamBaseForm, forms.ModelForm, metaclass=MixedMetaClass)
     def save(self, commit=True):
         self.instance.score = self.calculate_score(self.cleaned_data)
         self.instance.total_score = self.calculate_total_score(self.cleaned_data)
-        self.instance.recommendation = int(
-            self.cleaned_data[self.instance.recommendation_field.id]
+        recommendation_field = self.instance.recommendation_field
+        recommendation = (
+            self.cleaned_data.get(recommendation_field.id)
+            if recommendation_field
+            else None
+        )
+        self.instance.recommendation = (
+            int(recommendation) if recommendation not in (None, "") else None
         )
         self.instance.is_draft = self.draft_button_name in self.data
         # Old review forms do not have the required visibility field.
