@@ -1,4 +1,5 @@
 from django import forms
+from django.db.models import BLANK_CHOICE_DASH
 from django_countries import countries
 
 
@@ -12,7 +13,7 @@ class CountrySelectWithChoices(KeepOwnAttrsWidget, forms.Select):
     is_required = True
 
     def __init__(self, *args, **kwargs):
-        kwargs["choices"] = countries
+        kwargs["choices"] = [*BLANK_CHOICE_DASH, *countries]
         super().__init__(*args, **kwargs)
 
 
