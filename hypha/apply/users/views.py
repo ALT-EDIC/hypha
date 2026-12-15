@@ -1051,6 +1051,7 @@ def oauth_complete(
     try:
         redirect = complete(request, backend, *args, **kwargs)
     except AuthException:
+        messages.error(request, _("Sign-in failed. Please try again."))
         return HttpResponseRedirect(reverse(settings.SOCIAL_AUTH_LOGIN_ERROR_URL))
 
     request.backend.strategy.request.session.set_expiry(
