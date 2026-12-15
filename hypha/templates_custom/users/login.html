@@ -58,6 +58,7 @@
                             Log in as a local user
                         {% endblocktrans %}
                     </h1>
+                    {% include "forms/includes/form_errors.html" %}
                     {% for field in form %}
                         <div class="relative max-w-sm">
                             {% include "forms/includes/field.html" %}
