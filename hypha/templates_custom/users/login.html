@@ -58,7 +58,18 @@
                             Log in as a local user
                         {% endblocktrans %}
                     </h1>
-                    {% include "forms/includes/form_errors.html" %}
+                    {% if form.errors or form.non_field_errors %}
+                        <div class="alert alert-error" role="alert">
+                            {% heroicon_solid "exclamation-triangle" aria_hidden=true class="opacity-80 size-5" %}
+                            {% if form.non_field_errors %}
+                                <ul>
+                                    {% for error in form.non_field_errors %}
+                                        <li class="error">{{ error }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    {% endif %}
                     {% for field in form %}
                         <div class="relative max-w-sm">
                             {% include "forms/includes/field.html" %}
