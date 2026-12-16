@@ -72,7 +72,7 @@ SingleStageExternalDefinition = [
                 INITIAL_STATE: _("Need screening (revert)"),
             },
             "display": _("Internal Review"),
-            "public": _("Admissibility check"),
+            "public": _("Admissibility Check"),
             "public_info": _("Internal reviewers are checking the proposal for eligibility and completeness"),
             "stage": RequestExt,
             "permissions": default_permissions,

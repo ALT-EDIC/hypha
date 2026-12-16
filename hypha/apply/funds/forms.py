@@ -25,6 +25,12 @@ from .permissions import can_change_external_reviewers
 from .utils import model_form_initial, render_icon
 from .widgets import ChoicesSelectMultipleWidget
 
+CO_APPLICANT_ROLE_CHOICES = [
+    (value, label)
+    for value, label in CoApplicantRole.choices
+    if value != CoApplicantRole.EDIT
+]
+
 
 class ApplicationSubmissionModelForm(forms.ModelForm):
     """
@@ -441,7 +447,7 @@ class CreateReminderForm(forms.ModelForm):
 class InviteCoApplicantForm(forms.ModelForm):
     invited_user_email = forms.EmailField(required=True, label=_("Email"))
     role = forms.ChoiceField(
-        choices=CoApplicantRole.choices, label=_("Role"), required=False
+        choices=CO_APPLICANT_ROLE_CHOICES, label=_("Role"), required=False
     )
     project_permission = forms.MultipleChoiceField(
         choices=CoApplicantProjectPermission.choices,
@@ -494,7 +500,7 @@ class InviteCoApplicantForm(forms.ModelForm):
 
 class EditCoApplicantForm(forms.ModelForm):
     role = forms.ChoiceField(
-        choices=CoApplicantRole.choices, label=_("Role"), required=False
+        choices=CO_APPLICANT_ROLE_CHOICES, label=_("Role"), required=False
     )
     project_permission = forms.MultipleChoiceField(
         choices=CoApplicantProjectPermission.choices,
@@ -509,6 +515,8 @@ class EditCoApplicantForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         instance = kwargs.get("instance", None)
+        if instance and instance.role == CoApplicantRole.EDIT:
+            self.fields.pop("role", None)
         if not instance.submission.projects.exists():
             self.fields.pop("project_permission", None)
 

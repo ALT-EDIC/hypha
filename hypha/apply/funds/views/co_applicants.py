@@ -58,7 +58,7 @@ class CoApplicantInviteView(View):
                 "form": invite_form,
                 "value": _("Invite"),
                 "object": self.submission,
-                "expiry": settings.PASSWORD_RESET_TIMEOUT // (60 * 60 * 24),
+                "expiry": (settings.PASSWORD_RESET_TIMEOUT + 59) // 60,
             },
         )
 
