@@ -33,7 +33,7 @@
                     </p>
 
                     {% if object.round.specific.end_date %}
-                        <p>{% trans "The round ends on" %}: {{ object.round.specific.end_date }}</p>
+                        <p>{% trans "The round ends on" %}: {{ object.round.specific.end_date|date:"M j, Y, H:i T" }}</p>
                     {% endif %}
                 </div>
             </div>

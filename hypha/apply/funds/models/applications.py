@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import datetime, time
 from typing import Optional
 
 import nh3
@@ -26,6 +26,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.template.response import TemplateResponse
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.functional import cached_property
 from django.utils.html import format_html, format_html_join
@@ -40,11 +41,13 @@ from wagtail.admin.panels import (
     ObjectList,
     TabbedInterface,
 )
+from wagtail.admin.widgets import AdminDateTimeInput
 from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.fields import RichTextField
 from wagtail.models import Page, PageManager
 from wagtail.query import PageQuerySet
 
+from hypha.apply.funds.defaults import default_round_end_datetime
 from hypha.apply.funds.utils import get_copied_form_name
 from hypha.core.wagtail.admin.panels import ReadOnlyInlinePanel
 
@@ -60,6 +63,19 @@ from .utils import (
     WorkflowStreamForm,
     admin_url,
 )
+
+
+def as_aware_round_end_datetime(value):
+    """Interpret legacy date values as the end of that day."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        if timezone.is_naive(value):
+            return timezone.make_aware(value, timezone.get_current_timezone())
+        return value
+    return timezone.make_aware(
+        datetime.combine(value, time.max), timezone.get_current_timezone()
+    )
 
 
 class ApplicationBaseManager(PageQuerySet):
@@ -89,7 +105,7 @@ class AsJsonMixin:
         )
         # Make sure weight is an int.
         weight = int(self.weight)
-        # If next deadline exist and is set to show, format it as standard iso date.
+        # If next deadline exists and is set to show, format it as an ISO datetime.
         try:
             next_deadline = (
                 self.next_deadline().isoformat() if self.show_deadline else ""
@@ -234,20 +250,20 @@ class ApplicationBase(EmailForm, WorkflowStreamForm, AsJsonMixin):  # type: igno
 class RoundBaseManager(PageQuerySet):
     def new(self):
         rounds = self.live().public().specific()
-        rounds = rounds.filter(start_date__gt=date.today())
+        rounds = rounds.filter(start_date__gt=timezone.localdate())
         return rounds
 
     def open(self):
         rounds = self.live().public().specific()
         rounds = rounds.filter(
-            Q(start_date__lte=date.today())
-            & Q(Q(end_date__isnull=True) | Q(end_date__gte=date.today()))
+            Q(start_date__lte=timezone.localdate())
+            & Q(Q(end_date__isnull=True) | Q(end_date__gte=timezone.now()))
         )
         return rounds
 
     def closed(self):
         rounds = self.live().public().specific()
-        rounds = rounds.filter(end_date__lt=date.today())
+        rounds = rounds.filter(end_date__lt=timezone.now())
         return rounds
 
 
@@ -286,13 +302,13 @@ class RoundBase(WorkflowStreamForm, SubmittableStreamForm):  # type: ignore
         blank=True,
     )
     start_date = models.DateField(
-        _("start date"), null=True, blank=True, default=date.today
+        _("start date"), null=True, blank=True, default=timezone.localdate
     )
-    end_date = models.DateField(
+    end_date = models.DateTimeField(
         _("end date"),
         blank=True,
         null=True,
-        default=date.today,
+        default=default_round_end_datetime,
         help_text=_(
             "When no end date is provided the round will remain open indefinitely."
         ),
@@ -318,7 +334,7 @@ class RoundBase(WorkflowStreamForm, SubmittableStreamForm):  # type: ignore
                 FieldRowPanel(
                     [
                         FieldPanel("start_date"),
-                        FieldPanel("end_date"),
+                        FieldPanel("end_date", widget=AdminDateTimeInput()),
                     ]
                 ),
             ],
@@ -388,17 +404,18 @@ class RoundBase(WorkflowStreamForm, SubmittableStreamForm):  # type: ignore
     @property
     def is_open(self) -> bool:
         """
-        Checks if the application is open based on the current date.
+        Checks if the application is open based on the current date and time.
 
-        The application is considered open if the current date is between the start and end dates (inclusive).
-        If the end date is not set, the application is considered open if the current date is on or after the start date.
+        The application is open from the start date in the active timezone until
+        its end datetime. If no end datetime is set, it remains open indefinitely.
 
         Returns:
             bool: True if the application is open, False otherwise.
         """
-        if self.start_date and self.end_date:
-            return self.start_date <= date.today() <= self.end_date
-        return self.start_date <= date.today()
+        if self.start_date and self.start_date > timezone.localdate():
+            return False
+        end_datetime = as_aware_round_end_datetime(self.end_date)
+        return end_datetime is None or end_datetime >= timezone.now()
 
     def save(self, *args, **kwargs):
         is_new = not self.id
@@ -445,23 +462,26 @@ class RoundBase(WorkflowStreamForm, SubmittableStreamForm):  # type: ignore
 
         conflict_query = ()
 
-        if self.start_date and self.end_date and self.start_date > self.end_date:
+        end_datetime = as_aware_round_end_datetime(self.end_date)
+        end_date = timezone.localtime(end_datetime).date() if end_datetime else None
+
+        if self.start_date and end_date and self.start_date > end_date:
             raise ValidationError(
                 {
                     "end_date": _("End date must come after the start date"),
                 }
             )
 
-        if self.start_date and self.end_date:
+        if self.start_date and end_date:
             conflict_query = (
-                Q(start_date__range=[self.start_date, self.end_date])
-                | Q(end_date__range=[self.start_date, self.end_date])
-                | Q(start_date__lte=self.start_date, end_date__gte=self.end_date)
+                Q(start_date__range=[self.start_date, end_date])
+                | Q(end_date__date__range=[self.start_date, end_date])
+                | Q(start_date__lte=self.start_date, end_date__date__gte=end_date)
             )
         elif self.start_date:
             conflict_query = Q(
                 start_date__lte=self.start_date, end_date__isnull=True
-            ) | Q(end_date__gte=self.start_date)
+            ) | Q(end_date__date__gte=self.start_date)
 
         if not self.id and hasattr(self, "parent_page"):
             # Check if the create hook has added the parent page, we aren't an object yet.
@@ -780,16 +800,16 @@ class LabBase(EmailForm, WorkflowStreamForm, SubmittableStreamForm, AsJsonMixin)
 
 class RoundsAndLabsQueryset(PageQuerySet):
     def new(self):
-        return self.filter(start_date__gt=date.today())
+        return self.filter(start_date__gt=timezone.localdate())
 
     def open(self):
         return self.filter(
-            Q(end_date__gte=date.today(), start_date__lte=date.today())
-            | Q(end_date__isnull=True)
+            Q(start_date__lte=timezone.localdate())
+            & (Q(end_date__isnull=True) | Q(end_date__gte=timezone.now()))
         )
 
     def closed(self):
-        return self.filter(end_date__lt=date.today())
+        return self.filter(end_date__lt=timezone.now())
 
     def by_lead(self, user):
         return self.filter(lead_pk=user.pk)
